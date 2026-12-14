@@ -99,37 +99,20 @@
   renderer.toneMappingExposure = 0.95;
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x06101c, 0.015);
+  scene.background = new THREE.Color(0x050505);
+  scene.fog = new THREE.FogExp2(0x050505, 0.012);
   var camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
-  camera.position.set(0, 3.1, 13);
-
-  scene.add(new THREE.HemisphereLight(0x9ccfff, 0x101b2c, 1.3));
-  scene.add(new THREE.AmbientLight(0xd8eaff, 0.42));
-  var keyLight = new THREE.PointLight(AQUA, 130, 34, 2);
-  keyLight.position.set(3, 7, 3);
-  scene.add(keyLight);
-  var fillLight = new THREE.PointLight(ORANGE, 82, 28, 2);
-  fillLight.position.set(2, 3, -3);
-  scene.add(fillLight);
+  camera.position.set(0, 2.7, 13);
 
   var materials = {
-    wall: new THREE.MeshStandardMaterial({ color: 0x10233a, metalness: 0.68, roughness: 0.34 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x17263b, metalness: 0.72, roughness: 0.22 }),
-    counter: new THREE.MeshStandardMaterial({ color: 0x0b1626, metalness: 0.82, roughness: 0.24 }),
+    white: new THREE.MeshBasicMaterial({ color: 0xe9e9e9 }),
     aqua: new THREE.MeshBasicMaterial({ color: AQUA }),
     orange: new THREE.MeshBasicMaterial({ color: ORANGE }),
-    glass: new THREE.MeshBasicMaterial({ color: 0x55aaff, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })
+    muted: new THREE.MeshBasicMaterial({ color: 0x555555 })
   };
   var spacing = 15;
   var pickables = [];
-  var labels = [
-    ["CRÉATION", "3D & jeu", "Blender · Unity"],
-    ["PROFIL", "Idées en mouvement", "Abidjan · Côte d’Ivoire"],
-    ["PARCOURS", "Apprendre en faisant", "ESATIC · 2022—2025"],
-    ["EXPERTISE", "Du concept au produit", "3D · Design · Code"],
-    ["PROJETS", "Des solutions utiles", "Data · Web · Jeu"],
-    ["CONTACT", "À bientôt ?", "Échangeons ensemble"]
-  ];
+
   function makeBox(parent, dimensions, position, material) {
     var mesh = new THREE.Mesh(
       new THREE.BoxGeometry(dimensions[0], dimensions[1], dimensions[2]),
@@ -140,193 +123,66 @@
     return mesh;
   }
 
-  function makeLabel(title, subtitle, detail, position, group, index) {
-    var textureCanvas = document.createElement("canvas");
-    textureCanvas.width = 1024;
-    textureCanvas.height = 640;
-    var context = textureCanvas.getContext("2d");
-    context.fillStyle = "rgba(8, 24, 42, .78)";
-    context.fillRect(0, 0, 1024, 640);
-    context.strokeStyle = "rgba(114, 228, 206, .72)";
-    context.lineWidth = 4;
-    context.strokeRect(12, 12, 1000, 616);
-    context.strokeStyle = "rgba(255, 155, 97, .7)";
-    context.lineWidth = 6;
-    context.beginPath();
-    context.moveTo(36, 36);
-    context.lineTo(170, 36);
-    context.stroke();
-    context.fillStyle = "#ff9b61";
-    context.font = "500 25px monospace";
-    context.fillText(title + "     /     0" + (index + 1), 46, 91);
-    context.fillStyle = "#f2f7ff";
-    context.font = "600 59px sans-serif";
-    context.fillText(subtitle, 46, 200);
-    context.fillStyle = "#a9c5df";
-    context.font = "30px monospace";
-    context.fillText(detail, 46, 265);
-    context.strokeStyle = "rgba(174, 218, 255, .23)";
-    context.lineWidth = 2;
-    context.beginPath();
-    context.moveTo(46, 310);
-    context.lineTo(978, 310);
-    context.stroke();
-    context.fillStyle = "#72e4ce";
-    context.font = "500 23px monospace";
-    context.fillText("PORTFOLIO     ·     EZECHIAS N’GUESSAN     ·     ABIDJAN", 46, 570);
-    context.fillStyle = "#ff9b61";
-    for (var dot = 0; dot < 14; dot++) {
-      context.globalAlpha = 0.18 + (dot % 4) * 0.12;
-      context.beginPath();
-      context.arc(750 + (dot * 61) % 220, 360 + (dot * 43) % 155, 2 + dot % 3, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.globalAlpha = 1;
-
-    var texture = new THREE.CanvasTexture(textureCanvas);
-    texture.encoding = THREE.sRGBEncoding;
-    var card = new THREE.Mesh(
-      new THREE.PlaneGeometry(5, 3.45),
-      new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide })
-    );
-    card.position.copy(position);
-    card.userData.station = index;
-    card.userData.baseScale = 1;
-    card.userData.detail = subtitle + " — " + detail;
-    group.add(card);
-    pickables.push(card);
-    return card;
+  function makePixelMark(parent, index) {
+    var mark = new THREE.Group();
+    var glyphs = [
+      ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+      ["10001", "11001", "11001", "10101", "10101", "10011", "10001"]
+    ];
+    var cell = 0.17;
+    glyphs.forEach(function (glyph, glyphIndex) {
+      glyph.forEach(function (row, rowIndex) {
+        for (var column = 0; column < row.length; column++) {
+          if (row.charAt(column) !== "1") continue;
+          var color = (rowIndex + column + glyphIndex + index) % 11 === 0
+            ? (index % 2 ? materials.orange : materials.aqua)
+            : materials.white;
+          var pixel = makeBox(
+            mark,
+            [cell, cell, cell],
+            [glyphIndex * 1.08 + column * cell, -rowIndex * cell, 0],
+            color
+          );
+          pixel.userData.station = index;
+          pixel.userData.baseScale = 1;
+          pixel.userData.detail = "Monogram 3D — Ezechias N’Guessan";
+          pickables.push(pixel);
+        }
+      });
+    });
+    mark.position.set(1, 4.35, -1.7);
+    mark.scale.setScalar(0.78);
+    parent.add(mark);
+    return mark;
   }
 
   function createStation(index) {
     var group = new THREE.Group();
     group.position.x = index * spacing;
     scene.add(group);
-    var floor = new THREE.Mesh(new THREE.BoxGeometry(spacing, 0.22, 18), materials.floor);
-    floor.position.set(0, -0.18, 0);
-    group.add(floor);
 
-    makeBox(group, [spacing, 8.5, 0.38], [0, 4.05, -7.5], materials.wall);
-    makeBox(group, [0.28, 8.1, 15], [-7.35, 4, 0.5], materials.wall);
-    makeBox(group, [0.12, 8.1, 15], [7.35, 4, 0.5], materials.glass);
-    makeBox(group, [spacing, 0.3, 18], [0, 8.25, 0], materials.counter);
-
-    makeBox(group, [14.2, 0.08, 0.12], [0, 7.98, 1.1], materials.aqua);
-    makeBox(group, [0.12, 0.08, 15.4], [-6.65, 7.98, 0.2], materials.aqua);
-    makeBox(group, [0.12, 0.08, 15.4], [6.65, 7.98, 0.2], materials.orange);
-    makeBox(group, [14.7, 0.04, 0.12], [0, 0.01, 7.1], materials.aqua);
-    makeBox(group, [0.06, 0.025, 15], [-6.9, 0.01, -0.2], materials.orange);
-
-    [1.45, 6.55].forEach(function (height, lightIndex) {
-      var wallCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-7.1, height, -7.22),
-        new THREE.Vector3(-4.5, height + 0.18, -7.22),
-        new THREE.Vector3(0, height + 0.28, -7.22),
-        new THREE.Vector3(4.5, height + 0.18, -7.22),
-        new THREE.Vector3(7.1, height, -7.22)
-      ]);
-      group.add(new THREE.Mesh(
-        new THREE.TubeGeometry(wallCurve, 80, 0.028, 6, false),
-        lightIndex ? materials.orange : materials.aqua
-      ));
-    });
-
-    for (var shelf = 0; shelf < 3; shelf++) {
-      var shelfY = 2.2 + shelf * 1.65;
-      makeBox(group, [4.1, 0.12, 1.05], [-4.65, shelfY, -6.83], materials.counter);
-      makeBox(group, [3.95, 0.035, 0.045], [-4.65, shelfY + 0.08, -6.22], shelf === 1 ? materials.orange : materials.aqua);
-      makeBox(group, [0.08, 0.72, 0.85], [-6.55, shelfY + 0.42, -6.68], materials.wall);
-      makeBox(group, [0.08, 0.72, 0.85], [-2.75, shelfY + 0.42, -6.68], materials.wall);
-    }
-
-    makeBox(group, [5.15, 4.05, 0.16], [4.7, 4.32, -6.99], materials.counter);
-    makeBox(group, [5.28, 4.18, 0.035], [4.7, 4.32, -6.88], materials.glass);
-    var screenFrame = [
-      [[5.3, 0.055, 0.055], [4.7, 6.4, -6.8]],
-      [[5.3, 0.055, 0.055], [4.7, 2.24, -6.8]],
-      [[0.055, 4.2, 0.055], [2.05, 4.32, -6.8]],
-      [[0.055, 4.2, 0.055], [7.35, 4.32, -6.8]]
-    ];
-    screenFrame.forEach(function (part, frameIndex) {
-      makeBox(group, part[0], part[1], frameIndex === 1 ? materials.orange : materials.aqua);
-    });
-
-    makeBox(group, [4.7, 0.55, 2.15], [2.4, 0.3, 2.7], materials.counter);
-    makeBox(group, [4.85, 0.04, 2.28], [2.4, 0.6, 2.7], index % 2 ? materials.orange : materials.aqua);
-    makeBox(group, [3.7, 0.45, 1.65], [-4.5, 0.25, 1.1], materials.counter);
-    makeBox(group, [3.8, 0.04, 1.75], [-4.5, 0.5, 1.1], materials.aqua);
-
-    var display = makeLabel(labels[index][0], labels[index][1], labels[index][2], new THREE.Vector3(4.7, 4.32, -6.77), group, index);
-    display.userData.detail = labels[index][1] + " — " + labels[index][2];
-
-    var productGroup = new THREE.Group();
-    productGroup.position.set(4.1, 0.64, 2.65);
-    group.add(productGroup);
-
-    var warmLight = new THREE.PointLight(index % 2 ? ORANGE : AQUA, 25, 9, 2);
-    warmLight.position.set(4.7, 5.3, -4.2);
-    group.add(warmLight);
-
-    return { group: group, productGroup: productGroup, display: display, warmLight: warmLight };
+    makeBox(group, [7, 0.018, 0.025], [1, 2.65, -2.1], materials.muted);
+    makeBox(group, [1.4, 0.025, 0.035], [-1.8, 2.65, -2.1], index % 2 ? materials.orange : materials.aqua);
+    var productGroup = makePixelMark(group, index);
+    return { group: group, productGroup: productGroup };
   }
 
-  var sceneObjects = labels.map(function (_, index) { return createStation(index); });
-
-  var fbxLoader = THREE.FBXLoader ? new THREE.FBXLoader() : null;
-  if (!fbxLoader) {
-    console.error("FBXLoader n’a pas pu être chargé. Vérifiez la connexion Internet.");
-  } else {
-    function loadFbx(path) {
-      return new Promise(function (resolve, reject) {
-        fbxLoader.load(path, resolve, undefined, reject);
-      });
-    }
-    function addModel(source, item, width, detail, offset, rotateY) {
-      var model = source.clone(true);
-      var box = new THREE.Box3().setFromObject(model);
-      var size = box.getSize(new THREE.Vector3());
-      var center = box.getCenter(new THREE.Vector3());
-      var scale = width / Math.max(size.x, size.z);
-      model.scale.setScalar(scale);
-      model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
-      model.rotation.y = rotateY || 0;
-      model.position.add(offset);
-      model.traverse(function (child) {
-        if (!child.isMesh) return;
-        child.userData.station = sceneObjects.indexOf(item);
-        child.userData.baseScale = 1;
-        child.userData.detail = detail;
-        pickables.push(child);
-      });
-      item.productGroup.add(model);
-    }
-    Promise.all([loadFbx("modeles/new-table.fbx"), loadFbx("modeles/laptop.fbx")]).then(function (models) {
-      sceneObjects.forEach(function (item, index) {
-        addModel(models[0], item, 4.3, "Table de présentation — modèle 3D original", new THREE.Vector3(0, 0, 0), Math.PI / 2);
-        if (index === 0 || index === 5) {
-          addModel(models[1], item, 1.85, "Ordinateur portable — modèle 3D original", new THREE.Vector3(0, 0.88, -0.25), 0);
-        }
-      });
-    }).catch(function (error) {
-      console.error("Impossible de charger les modèles 3D fournis.", error);
-    });
-  }
-
-  var particleCount = 360;
+  var sceneObjects = sections.map(function (_, index) { return createStation(index); });
+  var particleCount = 300;
   var particlePositions = new Float32Array(particleCount * 3);
   for (var particleIndex = 0; particleIndex < particleCount; particleIndex++) {
-    var particleStation = Math.floor(particleIndex / 60);
-    particlePositions[particleIndex * 3] = particleStation * spacing + Math.random() * 6;
-    particlePositions[particleIndex * 3 + 1] = 2.4 + Math.random() * 4;
-    particlePositions[particleIndex * 3 + 2] = -6.1 + Math.random() * 1.2;
+    var particleStation = Math.floor(particleIndex / 50);
+    particlePositions[particleIndex * 3] = particleStation * spacing + Math.random() * 13 - 6.5;
+    particlePositions[particleIndex * 3 + 1] = 0.3 + Math.random() * 6.4;
+    particlePositions[particleIndex * 3 + 2] = -4 + Math.random() * 7;
   }
   var particleGeometry = new THREE.BufferGeometry();
   particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
   scene.add(new THREE.Points(particleGeometry, new THREE.PointsMaterial({
-    color: ORANGE,
-    size: 0.025,
+    color: 0xd5d5d5,
+    size: 0.018,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.28,
     sizeAttenuation: true,
     depthWrite: false
   })));
@@ -341,7 +197,6 @@
   var drag = null;
   var press = null;
   var clock = new THREE.Clock();
-  var elapsed = 0;
   var cameraTarget = new THREE.Vector3(1.25, 2.6, 0);
   var cameraGoal = new THREE.Vector3(0, 3.2, 13);
 
@@ -425,7 +280,6 @@
   function animate() {
     window.requestAnimationFrame(animate);
     var delta = Math.min(clock.getDelta(), 0.05);
-    elapsed += delta;
     var targetProgress = stationProgress();
     currentStation += (targetProgress - currentStation) * Math.min(1, delta * (reduceMotion ? 30 : 2.5));
     activeStation = Math.max(0, Math.min(sceneObjects.length - 1, Math.round(targetProgress)));
@@ -442,8 +296,6 @@
     camera.lookAt(cameraTarget);
 
     sceneObjects.forEach(function (item, index) {
-      var proximity = Math.max(0, 1 - Math.abs(currentStation - index) * 0.85);
-      item.warmLight.intensity = 18 + proximity * 12 + (reduceMotion ? 0 : Math.sin(elapsed * 1.2 + index) * 2);
       if (!drag || drag.station !== index) {
         item.productGroup.rotation.y += (pointerX * 0.16 - item.productGroup.rotation.y) * 0.025;
         item.productGroup.rotation.x += (pointerY * 0.06 - item.productGroup.rotation.x) * 0.025;

@@ -4,12 +4,11 @@ index.html        page et contenu du CV
 css/style.css     mise en page responsive
 js/main.js        scene Three.js, interactions souris et progression au scroll
 js/cv-data.js     CV PDF integre (boutons de telechargement)
-modeles/          modeles FBX et Blender d'origine, conserves dans le projet
+modeles/          fichiers FBX et Blender d'origine, conserves dans le projet
 
-Lancer le projet via un serveur HTTP local (par exemple l'extension Live
-Server de VS Code), puis ouvrir index.html dans le navigateur. Ce serveur est
-necessaire pour charger correctement les modeles FBX. Une connexion Internet
-est necessaire pour Three.js et les polices Google Fonts.
-La scene 3D se deplace avec le scroll ; survolez ou faites glisser les objets
-pour les explorer. Sur mobile, le scroll reste disponible et les objets sont
-orientables avec la souris lorsqu'elle est connectee.
+Ouvrir index.html dans un navigateur moderne, de preference via un serveur
+HTTP local (par exemple l'extension Live Server de VS Code). Une connexion
+Internet est necessaire pour Three.js et les polices Google Fonts.
+La scene 3D avance avec le scroll ; survolez les pixels 3D pour les explorer
+et faites-les glisser avec la souris pour les orienter. Sur mobile, le scroll
+reste disponible.
