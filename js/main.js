@@ -38,6 +38,41 @@
     button.addEventListener("click", downloadCv);
   });
 
+  var themeToggle = document.querySelector(".theme-toggle");
+  if (themeToggle) {
+    var savedTheme = null;
+    try {
+      savedTheme = window.localStorage.getItem("epikaizo-theme");
+    } catch (error) {
+      console.warn("La préférence de thème ne peut pas être lue depuis le stockage local.", error);
+    }
+
+    function setTheme(theme, persist) {
+      var selectedTheme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", selectedTheme);
+      themeToggle.setAttribute("aria-pressed", String(selectedTheme === "light"));
+      themeToggle.setAttribute("aria-label", selectedTheme === "dark" ? "Activer le thème clair" : "Activer le thème sombre");
+      themeToggle.querySelector(".theme-toggle-label").textContent = selectedTheme === "dark" ? "Thème clair" : "Thème sombre";
+
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute("content", selectedTheme === "dark" ? "#080b12" : "#f4f7fc");
+
+      if (persist) {
+        try {
+          window.localStorage.setItem("epikaizo-theme", selectedTheme);
+        } catch (error) {
+          console.warn("La préférence de thème ne peut pas être enregistrée localement.", error);
+        }
+      }
+    }
+
+    setTheme(savedTheme === "light" ? "light" : "dark", false);
+    themeToggle.addEventListener("click", function () {
+      var currentTheme = document.documentElement.getAttribute("data-theme");
+      setTheme(currentTheme === "dark" ? "light" : "dark", true);
+    });
+  }
+
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;

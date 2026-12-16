@@ -1,0 +1,222 @@
+window.PROJECT_CATEGORIES = [
+  "Full Stack",
+  "Backend",
+  "Web & Mobile",
+  "3D & Creative Development",
+  "IA"
+];
+
+window.PROJECT_CATALOG = [
+  {
+    slug: "notation-interne-dgtcp",
+    number: "01",
+    title: "Gestion de la notation interne — DGTCP",
+    summary: "Digitalisation du processus d’évaluation interne des agents de la Direction Générale du Trésor et de la Comptabilité Publique.",
+    context: "Projet académique / mémoire en développement pour la DGTCP.",
+    objective: "Digitaliser le processus de notation interne des agents.",
+    featureHeading: "Fonctionnalités prévues ou en développement",
+    features: [
+      "Gestion des utilisateurs et des rôles",
+      "Gestion des agents, services et affectations",
+      "Évaluations par les responsables",
+      "Campagnes de notation",
+      "Consultation des résultats",
+      "Statistiques et suivi des évaluations"
+    ],
+    technologies: ["Java 21", "Spring Boot 3", "Angular", "Tailwind CSS", "PostgreSQL", "Spring Data JPA", "Swagger"],
+    categories: ["Full Stack", "Backend", "Web & Mobile"],
+    projectType: "Projet académique · Mémoire",
+    status: "En développement",
+    statusTone: "progress",
+    role: null,
+    visualLabel: "DGTCP"
+  },
+  {
+    slug: "collecte-donnees-agricoles-cnra",
+    number: "02",
+    title: "Plateforme de collecte de données agricoles",
+    summary: "Solution de collecte et de centralisation de données agricoles, notamment dans le secteur de l’hévéaculture.",
+    context: "Projet travaillé dans le contexte d’une collaboration avec le CNRA / TIR.",
+    objective: "Collecter et centraliser les données agricoles.",
+    featureHeading: "Fonctionnalités travaillées",
+    features: [
+      "Gestion des agents et des localités",
+      "Organisation des campagnes de collecte",
+      "Gestion des calendriers",
+      "Centralisation des données agricoles",
+      "Gestion des permissions"
+    ],
+    technologies: ["Python", "Django", "NestJS", "PostgreSQL", "Redis"],
+    categories: ["Backend"],
+    projectType: "Expérience professionnelle",
+    status: "Projet travaillé",
+    statusTone: "professional",
+    role: null,
+    visualLabel: "AGRI"
+  },
+  {
+    slug: "presences-qr-gps",
+    number: "03",
+    title: "Gestion des présences par QR Code et GPS",
+    summary: "Application backend de gestion des présences du personnel avec vérification par QR Code et contrôle géographique.",
+    context: "Projet de développement backend pour la gestion des présences du personnel.",
+    objective: "Associer le pointage QR Code à une vérification GPS et à un historique des présences.",
+    featureHeading: "Fonctionnalités",
+    features: [
+      "Authentification",
+      "Gestion des employés et des rôles RH, directeur et employé",
+      "Vérification des QR Codes et du GPS",
+      "Historique des présences",
+      "Rapports PDF et Excel",
+      "API sécurisée avec JWT"
+    ],
+    technologies: ["Python", "Django", "Django REST Framework", "PostgreSQL", "JWT"],
+    categories: ["Backend"],
+    projectType: "Projet de développement backend",
+    status: "Développement backend",
+    statusTone: "development",
+    role: null,
+    visualLabel: "QR · GPS"
+  },
+  {
+    slug: "api-gestion-ressources-humaines",
+    number: "04",
+    title: "API de gestion des ressources humaines",
+    summary: "Backend REST modulaire pour gérer les ressources humaines d’une organisation.",
+    context: "Projet de développement backend structuré autour d’une architecture modulaire.",
+    objective: "Centraliser la gestion des ressources humaines au moyen d’une API REST.",
+    featureHeading: "Fonctionnalités",
+    features: [
+      "Gestion des employés et des départements",
+      "Authentification JWT",
+      "Gestion des rôles et des permissions",
+      "Demandes d’autorisation",
+      "Validation hiérarchique",
+      "Gestion des présences"
+    ],
+    technologies: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "JWT", "class-validator"],
+    categories: ["Backend"],
+    projectType: "Projet de développement backend",
+    status: "Développement backend",
+    statusTone: "development",
+    role: null,
+    visualLabel: "HR API"
+  },
+  {
+    slug: "ecommerce-electromenager",
+    number: "05",
+    title: "Application e-commerce électroménager",
+    summary: "Application de commerce électronique pour présenter et gérer des produits électroménagers.",
+    context: "Projet de développement d’une application e-commerce.",
+    objective: "Présenter et gérer un catalogue de produits électroménagers.",
+    featureHeading: "Fonctionnalités",
+    features: [
+      "Catalogue et catégories de produits",
+      "Gestion des produits",
+      "Authentification et gestion des utilisateurs",
+      "Administration",
+      "API REST"
+    ],
+    technologies: ["Django", "React", "PostgreSQL", "JavaScript"],
+    categories: ["Full Stack", "Web & Mobile"],
+    projectType: "Projet de développement",
+    status: "Projet de développement",
+    statusTone: "development",
+    role: null,
+    visualLabel: "SHOP"
+  },
+  {
+    slug: "portfolio-developpeur-full-stack",
+    number: "06",
+    title: "Portfolio développeur Full Stack",
+    summary: "Site personnel pour présenter le profil, le parcours, les compétences et les réalisations.",
+    context: "Projet personnel de portfolio développeur.",
+    objective: "Présenter le profil professionnel et les réalisations dans une interface responsive.",
+    featureHeading: "Fonctionnalités",
+    features: [
+      "Présentation personnelle et du parcours",
+      "Présentation des compétences",
+      "Galerie de projets",
+      "Informations de contact",
+      "API backend",
+      "Interface responsive"
+    ],
+    technologies: ["React", "Django", "Django REST Framework", "PostgreSQL"],
+    categories: ["Full Stack", "Web & Mobile"],
+    projectType: "Projet personnel",
+    status: "Projet personnel",
+    statusTone: "personal",
+    role: null,
+    visualLabel: "PORTFOLIO"
+  },
+  {
+    slug: "epikaizo-digital-universe",
+    number: "07",
+    title: "EPIKAÏZO Digital Universe",
+    summary: "Portfolio expérimental en 3D conçu comme un laboratoire numérique à explorer.",
+    context: "Projet en développement autour d’un univers professionnel immersif en 3D.",
+    objective: "Permettre aux visiteurs d’explorer les réalisations et les compétences dans un environnement 3D.",
+    featureHeading: "Fonctionnalités envisagées",
+    features: [
+      "Environnement 3D interactif",
+      "Podiums de présentation des projets",
+      "Objets 3D et animations",
+      "Navigation immersive",
+      "Interface moderne et responsive"
+    ],
+    technologies: ["Next.js", "TypeScript", "React Three Fiber", "Three.js", "Drei", "GSAP", "Tailwind CSS", "Blender"],
+    categories: ["3D & Creative Development"],
+    projectType: "Portfolio expérimental 3D",
+    status: "En développement",
+    statusTone: "progress",
+    role: null,
+    visualLabel: "3D"
+  },
+  {
+    slug: "nexora-ai",
+    number: "08",
+    title: "NEXORA AI",
+    summary: "Plateforme web et mobile polyvalente conçue pour accueillir plusieurs services d’intelligence artificielle.",
+    context: "Projet en développement actif avec une architecture SaaS extensible.",
+    objective: "Construire une architecture sécurisée et évolutive pour de futurs services d’IA.",
+    featureHeading: "Architecture et fonctionnalités travaillées",
+    features: [
+      "Séparation des architectures frontend et backend",
+      "Inscription, authentification et vérification des e-mails",
+      "Réinitialisation du mot de passe et changement d’adresse e-mail",
+      "Gestion des profils et des sessions JWT",
+      "Traitement asynchrone avec Celery",
+      "Services de messagerie",
+      "Architecture extensible pour de futurs modules IA"
+    ],
+    technologies: ["Django", "Django REST Framework", "Next.js", "TypeScript", "React", "PostgreSQL", "Redis", "Celery", "Docker"],
+    categories: ["Full Stack", "Backend", "Web & Mobile", "IA"],
+    projectType: "Plateforme web et mobile · IA",
+    status: "En développement actif",
+    statusTone: "active",
+    role: null,
+    visualLabel: "AI"
+  },
+  {
+    slug: "game-jam-dejouer-la-faim",
+    number: "09",
+    title: "Game Jam — Déjouer la faim",
+    summary: "Participation à une compétition de développement de jeu vidéo autour du thème « Déjouer la faim ».",
+    context: "Game Jam réalisée en équipe autour du thème « Déjouer la faim ».",
+    objective: "Concevoir et développer rapidement une expérience de jeu autour du thème imposé.",
+    featureHeading: "Compétences mobilisées",
+    features: [
+      "Conception de jeu",
+      "Créativité et résolution de problèmes",
+      "Travail en équipe",
+      "Développement rapide"
+    ],
+    technologies: ["Unity", "C#"],
+    categories: ["3D & Creative Development"],
+    projectType: "Participation à une compétition",
+    status: "Participation réalisée · 3ᵉ place",
+    statusTone: "completed",
+    role: "Participation en équipe",
+    visualLabel: "GAME"
+  }
+];

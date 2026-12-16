@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Découvrir un projet du portfolio EPIKAÏZO d’Ezechias N’Guessan.">
+  <title>Projet — EPIKAÏZO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=selected-works-1">
+</head>
+<body>
+  <header class="topbar" aria-label="En-tête">
+    <a class="brand" href="index.html#accueil" aria-label="Accueil EPIKAÏZO">
+      <span class="brand-mark">E</span>
+      <span class="brand-name">EPIKAÏZO<br>Ezechias N’Guessan</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav-link" href="index.html#accueil">Accueil</a>
+      <a class="nav-link" href="index.html#profil">À propos</a>
+      <a class="nav-link" href="index.html#competences">Compétences</a>
+      <a class="nav-link" href="index.html#projets">Projets</a>
+      <a class="nav-link" href="index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Activer le thème clair" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+      <span class="theme-toggle-label">Thème clair</span>
+    </button>
+    <a class="availability" href="index.html#contact"><span class="status-dot"></span>Disponible</a>
+  </header>
+
+  <main class="project-detail-page">
+    <a class="project-back" href="index.html#projets"><span aria-hidden="true">←</span> Retour aux projets</a>
+    <article class="project-detail" id="project-detail" hidden></article>
+    <section class="project-not-found" id="project-not-found" aria-labelledby="project-not-found-title" hidden>
+      <p class="project-detail-eyebrow">EPIKAÏZO · Selected Works</p>
+      <h1 id="project-not-found-title">Projet introuvable</h1>
+      <p>Ce projet n’existe pas dans le catalogue. Retourne à la sélection des projets pour en choisir un autre.</p>
+      <a class="project-card-link" href="index.html#projets">Voir tous les projets <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <script src="js/projects-data.js?v=selected-works-1"></script>
+  <script src="js/project-detail.js?v=selected-works-1"></script>
+  <script src="js/main.js?v=selected-works-1"></script>
+</body>
+</html>

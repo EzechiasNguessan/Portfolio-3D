@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="Le CV interactif d’Ezechias N’Guessan : création 3D, design UI/UX et développement full-stack à Abidjan.">
-  <title>Ezechias N’Guessan — Développeur créatif</title>
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="EPIKAÏZO, le portfolio d’Ezechias N’Guessan : développement Full Stack, backend, Web & Mobile, architecture logicielle et 3D.">
+  <title>EPIKAÏZO — Ezechias N’Guessan | Développeur Full Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=hero-presentation-1">
+  <link rel="stylesheet" href="css/style.css?v=selected-works-1">
 </head>
 <body>
   <header class="topbar" aria-label="En-tête">
     <a class="brand" href="#accueil" aria-label="Accueil">
-      <span class="brand-mark">EN</span>
-      <span class="brand-name">Ezechias<br>N’Guessan</span>
+      <span class="brand-mark">E</span>
+      <span class="brand-name">EPIKAÏZO<br>Ezechias N’Guessan</span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a class="nav-link is-active" href="#accueil">Accueil</a>
@@ -24,6 +24,10 @@
       <a class="nav-link" href="#projets">Projets</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Activer le thème clair" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+      <span class="theme-toggle-label">Thème clair</span>
+    </button>
     <a class="availability" href="#contact"><span class="status-dot"></span>Disponible</a>
   </header>
 
@@ -41,9 +45,9 @@
           </div>
         </figure>
         <div class="hero-role-block">
-          <p class="kicker">Créateur numérique · Abidjan</p>
-          <h2>Développeur<br><span>créatif</span><br>& designer UI/UX</h2>
-          <p>Je suis Ezechias N’Guessan, créateur 3D et développeur full-stack. Je transforme les idées en expériences numériques soignées, claires et utiles.</p>
+          <p class="kicker">EPIKAÏZO · Abidjan</p>
+          <h2>Développeur<br><span>Full Stack</span><br>& créateur 3D</h2>
+          <p>Je suis Ezechias N’Guessan, développeur Full Stack spécialisé en backend, Web & Mobile, architecture logicielle et développement 3D.</p>
         </div>
       </div>
       <div class="hero-social" aria-label="Réseaux et contact">
@@ -59,19 +63,28 @@
 
     <section class="profile page-section" id="profil">
       <div class="section-label"><span>01</span> À propos</div>
-      <div class="profile-layout">
-        <div class="profile-copy">
-          <p class="kicker">Bonjour, je suis</p>
-          <h2>Ezechias<br><span>N’Guessan</span></h2>
-          <p>Créateur 3D, designer UI/UX et développeur full-stack. Basé à Abidjan, je relie l’imagination à une réalisation technique fiable.</p>
-          <p>Diplômé en Technologie du Web et Imageries Numériques, je conçois des interfaces, des applications et des expériences pensées pour être utilisées.</p>
-        </div>
-        <aside class="profile-card" aria-label="Informations">
-          <span>Localisation</span><strong>Abidjan, Côte d’Ivoire</strong>
-          <span>Formation</span><strong>Web & Imageries numériques</strong>
-          <span>Langues</span><strong>Français · Anglais</strong>
-          <span>Disponibilité</span><strong class="accent">Nouveaux projets</strong>
-        </aside>
+      <div class="profile-intro">
+        <p class="profile-eyebrow">Mon parcours</p>
+        <h2>La créativité au service<br>du <span>numérique.</span></h2>
+        <p>Je suis Ezechias N’Guessan, développeur Full Stack basé à Abidjan, spécialisé en backend, Web & Mobile, architecture logicielle et développement 3D. Formation : Licence en Technologie du Web et Imagerie Numérique (TWIN) à l’ESATIC.</p>
+        <a class="profile-cta" href="#contact">Parlons de ton projet <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="profile-facts" aria-label="Informations personnelles">
+        <article class="profile-fact">
+          <span>Localisation</span>
+          <strong>Abidjan</strong>
+          <small>Côte d’Ivoire</small>
+        </article>
+        <article class="profile-fact">
+          <span>Formation</span>
+          <strong>Licence · TWIN</strong>
+          <small>Technologie du Web et Imagerie Numérique · ESATIC</small>
+        </article>
+        <article class="profile-fact">
+          <span>Langues</span>
+          <strong>Français · Anglais</strong>
+          <small>Communication & collaboration</small>
+        </article>
       </div>
     </section>
 
@@ -126,25 +139,14 @@
     </section>
 
     <section class="projects page-section" id="projets">
-      <div class="section-label"><span>03</span> Projets sélectionnés</div>
-      <h2>Des produits<br><span>pensés pour le réel.</span></h2>
-      <div class="project-list">
-        <article class="project-card">
-          <div class="project-number">01</div>
-          <div class="project-copy"><span>Data · Agriculture</span><h3>Collecte de données agricoles</h3><p>Gestion des utilisateurs, tablettes et calendriers agricoles pour le CNRA.</p><div class="tags"><i>NestJS</i><i>TypeScript</i><i>PostgreSQL</i></div></div>
-          <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
-        </article>
-        <article class="project-card">
-          <div class="project-number">02</div>
-          <div class="project-copy"><span>Web · Géolocalisation</span><h3>Présences QR & GPS</h3><p>Suivi des présences et permissions avec validation géographique au pointage.</p><div class="tags"><i>Django</i><i>React</i><i>PostgreSQL</i></div></div>
-          <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
-        </article>
-        <article class="project-card">
-          <div class="project-number">03</div>
-          <div class="project-copy"><span>Jeu · Game Jam</span><h3>Déjouer la Faim</h3><p>Une expérience ludique développée en équipe avec Unity et C#, classée 3ᵉ.</p><div class="tags"><i>Unity</i><i>C#</i></div></div>
-          <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
-        </article>
+      <div class="section-label"><span>03</span> Selected projects</div>
+      <h2>Selected <span>Works</span></h2>
+      <p class="projects-intro">Projets en développement, expériences professionnelles et réalisations — présentés selon leur statut réel.</p>
+      <div class="project-filters" role="group" aria-label="Filtrer les projets par catégorie">
+        <button type="button" class="project-filter is-active" data-category="all" aria-pressed="true">Tous</button>
       </div>
+      <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      <p class="projects-empty" id="projects-empty" hidden>Aucun projet dans cette catégorie pour le moment.</p>
     </section>
 
     <section class="contact page-section" id="contact">
@@ -163,6 +165,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/cv-data.js"></script>
-  <script src="js/main.js?v=dark-rework-1"></script>
+  <script src="js/projects-data.js?v=selected-works-1"></script>
+  <script src="js/projects.js?v=selected-works-1"></script>
+  <script src="js/main.js?v=selected-works-1"></script>
 </body>
 </html>
