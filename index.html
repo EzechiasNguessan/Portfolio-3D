@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=project-photos-1">
+  <link rel="stylesheet" href="css/style.css?v=project-carousel-2">
 </head>
 <body>
   <header class="topbar" aria-label="En-tête">
@@ -145,7 +145,16 @@
       <div class="project-filters" role="group" aria-label="Filtrer les projets par catégorie">
         <button type="button" class="project-filter is-active" data-category="all" aria-pressed="true">Tous</button>
       </div>
-      <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      <div class="project-carousel-controls">
+        <p class="project-carousel-hint" id="project-carousel-hint" hidden>Faites défiler horizontalement pour parcourir les projets.</p>
+        <button class="project-carousel-toggle" id="project-carousel-toggle" type="button" aria-pressed="false" aria-label="Mettre en pause le défilement automatique">
+          <span class="project-carousel-toggle-icon" aria-hidden="true">Ⅱ</span>
+          <span class="project-carousel-toggle-label">Pause</span>
+        </button>
+      </div>
+      <div class="project-carousel" id="project-carousel" role="region" aria-roledescription="carrousel" aria-label="Projets sélectionnés" tabindex="0">
+        <div class="projects-grid" id="projects-grid" aria-live="off"></div>
+      </div>
       <p class="projects-empty" id="projects-empty" hidden>Aucun projet dans cette catégorie pour le moment.</p>
     </section>
 
@@ -165,8 +174,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/cv-data.js"></script>
-  <script src="js/projects-data.js?v=project-photos-1"></script>
-  <script src="js/projects.js?v=project-photos-1"></script>
+  <script src="js/projects-data.js?v=projects-content-2"></script>
+  <script src="js/projects.js?v=project-carousel-2"></script>
   <script src="js/main.js?v=project-photos-1"></script>
 </body>
 </html>

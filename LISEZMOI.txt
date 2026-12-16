@@ -4,22 +4,23 @@ index.html        page et contenu du portfolio
 projet.html       page de detail partagee des projets (?slug=...)
 css/style.css     mise en page responsive
 js/main.js        navigation, theme, telechargement du CV et effet 3D du portrait
-js/projects-data.js catalogue centralise des neuf projets
+js/projects-data.js catalogue centralise de huit projets
 js/projects.js    filtres et cartes de la section Selected Works
 js/project-detail.js rendu des pages de detail depuis le catalogue
 js/cv-data.js     CV PDF integre (boutons de telechargement)
 assets/skills/    icones SVG des langages et logiciels (licence MIT)
 assets/projects/  visuels des projets recadres sans les textes des affiches
-modeles/          portrait et fichiers 3D (FBX/Blend)
+modeles/          sources originales des affiches conservees, portrait et fichiers 3D
 
 Ouvrir index.html dans un navigateur moderne, de preference via un serveur
 HTTP local (par exemple l'extension Live Server de VS Code). Une connexion
 Internet permet de charger les polices Google Fonts ; le contenu et les icones
 restent disponibles localement.
 Le portrait de l'accueil reagit au mouvement de la souris sur ordinateur.
-La section Selected Works propose des filtres par categorie, un visuel pour
-chaque projet et une page de details partagee. Les informations de role non
-precisees sont signalees comme telles.
+La section Selected Works propose des filtres, un carrousel horizontal a
+defilement automatique et une page de details partagee pour chaque projet.
+Le defilement se met en pause au survol, au focus ou avec le bouton de controle,
+et respecte la preference de reduction des animations du navigateur.
 Le bouton de theme permet de choisir entre les themes sombre et clair; le choix
 est conserve localement dans le navigateur.
 La mise en page s'adapte aux mobiles et les sections restent accessibles au

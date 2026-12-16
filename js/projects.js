@@ -5,12 +5,22 @@
   var categories = window.PROJECT_CATEGORIES;
   var grid = document.getElementById("projects-grid");
   var emptyState = document.getElementById("projects-empty");
+  var carousel = document.getElementById("project-carousel");
+  var autoplayToggle = document.getElementById("project-carousel-toggle");
+  var carouselHint = document.getElementById("project-carousel-hint");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var activeCategory = "all";
+  var isPausedByUser = false;
+  var isPointerDown = false;
+  var isCarouselVisible = false;
+  var lastFrameTime = 0;
+  var animationFrame = null;
 
   if (!Array.isArray(projects) || !Array.isArray(categories)) {
     console.error("Le catalogue ou les catégories de projets sont indisponibles.");
     return;
   }
-  if (!grid || !emptyState) {
+  if (!grid || !emptyState || !carousel || !autoplayToggle) {
     console.error("Le conteneur de la section Selected Works est introuvable.");
     return;
   }
@@ -69,15 +79,56 @@
     return article;
   }
 
+  function createProjectGroup(visibleProjects, isDuplicate) {
+    var group = createElement("div", "project-carousel-group");
+    visibleProjects.forEach(function (project) {
+      group.appendChild(createProjectCard(project));
+    });
+
+    if (isDuplicate) {
+      group.setAttribute("aria-hidden", "true");
+      Array.prototype.slice.call(group.querySelectorAll("a, button, [tabindex]")).forEach(function (element) {
+        element.setAttribute("tabindex", "-1");
+      });
+    }
+
+    return group;
+  }
+
+  function updateAutoplayToggle() {
+    var label = isPausedByUser ? "Reprendre" : "Pause";
+    var accessibleLabel = isPausedByUser
+      ? "Reprendre le défilement automatique"
+      : "Mettre en pause le défilement automatique";
+
+    autoplayToggle.hidden = reducedMotion.matches;
+    carouselHint.hidden = !reducedMotion.matches;
+    autoplayToggle.setAttribute("aria-pressed", String(isPausedByUser));
+    autoplayToggle.setAttribute("aria-label", accessibleLabel);
+    autoplayToggle.querySelector(".project-carousel-toggle-icon").textContent = isPausedByUser ? "▶" : "Ⅱ";
+    autoplayToggle.querySelector(".project-carousel-toggle-label").textContent = label;
+  }
+
   function renderProjects(category) {
+    activeCategory = category;
     var visibleProjects = category === "all" ? projects : projects.filter(function (project) {
       return project.categories.indexOf(category) !== -1;
     });
 
-    grid.replaceChildren();
-    visibleProjects.forEach(function (project) {
-      grid.appendChild(createProjectCard(project));
-    });
+    var firstGroup = createProjectGroup(visibleProjects, false);
+    grid.replaceChildren(firstGroup);
+    if (visibleProjects.length && !reducedMotion.matches) {
+      var groupWidth = firstGroup.getBoundingClientRect().width;
+      var cloneCount = groupWidth ? Math.ceil(carousel.clientWidth / groupWidth) + 1 : 1;
+      var groups = [];
+      for (var index = 0; index < cloneCount; index += 1) {
+        groups.push(createProjectGroup(visibleProjects, true));
+      }
+      groups.forEach(function (group) {
+        grid.appendChild(group);
+      });
+    }
+    carousel.scrollLeft = 0;
     emptyState.hidden = visibleProjects.length > 0;
   }
 
@@ -108,5 +159,101 @@
     });
   });
 
+  autoplayToggle.addEventListener("click", function () {
+    isPausedByUser = !isPausedByUser;
+    updateAutoplayToggle();
+  });
+  carousel.addEventListener("pointerdown", function () {
+    isPointerDown = true;
+  });
+  carousel.addEventListener("pointerup", function () {
+    isPointerDown = false;
+  });
+  carousel.addEventListener("pointercancel", function () {
+    isPointerDown = false;
+  });
+  carousel.addEventListener("pointerleave", function () {
+    isPointerDown = false;
+  });
+
+  function shouldAutoScroll() {
+    return !reducedMotion.matches
+      && !isPausedByUser
+      && !isPointerDown
+      && isCarouselVisible
+      && !document.hidden
+      && !carousel.matches(":hover")
+      && !autoplayToggle.matches(":focus")
+      && !carousel.contains(document.activeElement);
+  }
+
+  function animateCarousel(timestamp) {
+    if (reducedMotion.matches) {
+      animationFrame = null;
+      return;
+    }
+
+    if (shouldAutoScroll() && grid.children.length > 1) {
+      var cycleWidth = grid.children[0].getBoundingClientRect().width;
+      if (cycleWidth > 0 && lastFrameTime > 0) {
+        var elapsed = Math.min(timestamp - lastFrameTime, 50);
+        carousel.scrollLeft += elapsed * 0.026;
+        if (carousel.scrollLeft >= cycleWidth) {
+          carousel.scrollLeft -= cycleWidth;
+        }
+      }
+    }
+
+    lastFrameTime = timestamp;
+    animationFrame = window.requestAnimationFrame(animateCarousel);
+  }
+
+  function startAutoplay() {
+    updateAutoplayToggle();
+    if (!reducedMotion.matches && isCarouselVisible && animationFrame === null) {
+      animationFrame = window.requestAnimationFrame(animateCarousel);
+    }
+  }
+
+  function stopAutoplay() {
+    if (animationFrame !== null) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+    lastFrameTime = 0;
+  }
+
+  reducedMotion.addEventListener("change", function () {
+    renderProjects(activeCategory);
+    if (reducedMotion.matches) {
+      stopAutoplay();
+    } else {
+      startAutoplay();
+    }
+    updateAutoplayToggle();
+  });
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      renderProjects(activeCategory);
+    }, 120);
+  });
+
   renderProjects("all");
+  if ("IntersectionObserver" in window) {
+    var carouselObserver = new IntersectionObserver(function (entries) {
+      isCarouselVisible = entries[0].isIntersecting;
+      if (isCarouselVisible) {
+        startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    }, { threshold: 0.01 });
+    carouselObserver.observe(carousel);
+  } else {
+    isCarouselVisible = true;
+    startAutoplay();
+  }
 })();
