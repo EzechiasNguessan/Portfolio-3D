@@ -50,8 +50,18 @@
 
   var visual = createElement("div", "project-detail-visual");
   visual.setAttribute("aria-hidden", "true");
-  visual.appendChild(createElement("span", "project-detail-visual-number", project.number));
-  visual.appendChild(createElement("span", "project-detail-visual-label", project.visualLabel));
+  if (project.image) {
+    visual.classList.add("has-image");
+    var image = createElement("img", "project-visual-image");
+    image.src = project.image;
+    image.alt = "";
+    image.loading = "eager";
+    image.decoding = "async";
+    visual.appendChild(image);
+  } else {
+    visual.appendChild(createElement("span", "project-detail-visual-number", project.number));
+    visual.appendChild(createElement("span", "project-detail-visual-label", project.visualLabel));
+  }
   header.appendChild(visual);
   detail.appendChild(header);
 

@@ -149,6 +149,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .project-card-visual, .project-detail-visual { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: space-between; min-height: 156px; padding: 18px; overflow: hidden; border: 1px solid rgba(var(--accent-rgb),.2); border-radius: 13px; background: var(--art-surface); }
 .project-card-visual::before, .project-detail-visual::before { content: ""; position: absolute; z-index: -1; top: -50px; right: -25px; width: 170px; height: 170px; border: 1px solid rgba(var(--accent-rgb),.3); border-radius: 50%; box-shadow: 0 0 0 18px rgba(var(--accent-rgb),.04), 0 0 0 38px rgba(var(--accent-rgb),.035); }
 .project-card-visual::after, .project-detail-visual::after { content: ""; position: absolute; z-index: -1; right: 36px; bottom: 30px; width: 42px; height: 42px; border: 1px solid rgba(var(--accent-rgb),.45); transform: rotate(45deg); }
+.project-card-visual.has-image, .project-detail-visual.has-image { display: block; min-height: 0; padding: 0; aspect-ratio: 1.86 / 1; background: var(--panel); }
+.project-card-visual.has-image::before, .project-card-visual.has-image::after, .project-detail-visual.has-image::before, .project-detail-visual.has-image::after { display: none; }
+.project-visual-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .project-visual-number { color: rgba(var(--accent-rgb),.6); font-family: var(--mono); font-size: 2.4rem; letter-spacing: -.08em; }
 .project-visual-label { padding: 7px 10px; border: 1px solid rgba(var(--accent-rgb),.28); border-radius: 999px; background: rgba(var(--accent-rgb),.1); color: var(--accent-blue); font-family: var(--mono); font-size: .58rem; letter-spacing: .08em; }
 .project-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 17px 0 12px; }

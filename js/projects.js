@@ -26,8 +26,18 @@
     var article = createElement("article", "project-card");
     var visual = createElement("div", "project-card-visual");
     visual.setAttribute("aria-hidden", "true");
-    visual.appendChild(createElement("span", "project-visual-number", project.number));
-    visual.appendChild(createElement("span", "project-visual-label", project.visualLabel));
+    if (project.image) {
+      visual.classList.add("has-image");
+      var image = createElement("img", "project-visual-image");
+      image.src = project.image;
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      visual.appendChild(image);
+    } else {
+      visual.appendChild(createElement("span", "project-visual-number", project.number));
+      visual.appendChild(createElement("span", "project-visual-label", project.visualLabel));
+    }
 
     var meta = createElement("div", "project-card-meta");
     meta.appendChild(createElement("span", "project-card-type", project.projectType));

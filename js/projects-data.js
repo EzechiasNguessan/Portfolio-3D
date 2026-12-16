@@ -29,7 +29,8 @@ window.PROJECT_CATALOG = [
     status: "En développement",
     statusTone: "progress",
     role: null,
-    visualLabel: "DGTCP"
+    visualLabel: "DGTCP",
+    image: "assets/projects/01-dgtcp-notation.png"
   },
   {
     slug: "collecte-donnees-agricoles-cnra",
@@ -52,7 +53,8 @@ window.PROJECT_CATALOG = [
     status: "Projet travaillé",
     statusTone: "professional",
     role: null,
-    visualLabel: "AGRI"
+    visualLabel: "AGRI",
+    image: "assets/projects/02-collecte-donnees-agricoles.png"
   },
   {
     slug: "presences-qr-gps",
@@ -76,7 +78,8 @@ window.PROJECT_CATALOG = [
     status: "Développement backend",
     statusTone: "development",
     role: null,
-    visualLabel: "QR · GPS"
+    visualLabel: "QR · GPS",
+    image: "assets/projects/03-gestion-presences.png"
   },
   {
     slug: "api-gestion-ressources-humaines",
@@ -100,7 +103,8 @@ window.PROJECT_CATALOG = [
     status: "Développement backend",
     statusTone: "development",
     role: null,
-    visualLabel: "HR API"
+    visualLabel: "HR API",
+    image: "assets/projects/04-api-ressources-humaines.png"
   },
   {
     slug: "ecommerce-electromenager",
@@ -123,7 +127,8 @@ window.PROJECT_CATALOG = [
     status: "Projet de développement",
     statusTone: "development",
     role: null,
-    visualLabel: "SHOP"
+    visualLabel: "SHOP",
+    image: "assets/projects/05-ecommerce-electromenager.png"
   },
   {
     slug: "portfolio-developpeur-full-stack",
@@ -147,7 +152,8 @@ window.PROJECT_CATALOG = [
     status: "Projet personnel",
     statusTone: "personal",
     role: null,
-    visualLabel: "PORTFOLIO"
+    visualLabel: "PORTFOLIO",
+    image: "assets/projects/06-portfolio-fullstack.png"
   },
   {
     slug: "epikaizo-digital-universe",
@@ -170,7 +176,8 @@ window.PROJECT_CATALOG = [
     status: "En développement",
     statusTone: "progress",
     role: null,
-    visualLabel: "3D"
+    visualLabel: "3D",
+    image: "assets/projects/07-epikaizo-digital-universe.png"
   },
   {
     slug: "nexora-ai",
@@ -195,7 +202,8 @@ window.PROJECT_CATALOG = [
     status: "En développement actif",
     statusTone: "active",
     role: null,
-    visualLabel: "AI"
+    visualLabel: "AI",
+    image: "assets/projects/08-nexora-ai.png"
   },
   {
     slug: "game-jam-dejouer-la-faim",
@@ -217,6 +225,7 @@ window.PROJECT_CATALOG = [
     status: "Participation réalisée · 3ᵉ place",
     statusTone: "completed",
     role: "Participation en équipe",
-    visualLabel: "GAME"
+    visualLabel: "GAME",
+    image: "assets/projects/09-game-jam-dejouer-la-faim.png"
   }
 ];
