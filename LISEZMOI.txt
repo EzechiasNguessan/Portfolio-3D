@@ -1,14 +1,16 @@
 Ezechias N'Guessan — CV interactif 3D
 
-index.html        page et contenu du CV
+index.html        page et contenu du portfolio
 css/style.css     mise en page responsive
-js/main.js        scene Three.js, interactions souris et progression au scroll
+js/main.js        navigation, telechargement du CV et effet 3D du portrait
 js/cv-data.js     CV PDF integre (boutons de telechargement)
-modeles/          fichiers FBX et Blender d'origine, conserves dans le projet
+assets/skills/    icones SVG des langages et logiciels (licence MIT)
+modeles/          portrait du proprietaire et fichiers 3D d'origine (FBX/Blend)
 
 Ouvrir index.html dans un navigateur moderne, de preference via un serveur
 HTTP local (par exemple l'extension Live Server de VS Code). Une connexion
-Internet est necessaire pour Three.js et les polices Google Fonts.
-La scene 3D avance avec le scroll ; survolez les pixels 3D pour les explorer
-et faites-les glisser avec la souris pour les orienter. Sur mobile, le scroll
-reste disponible.
+Internet permet de charger les polices Google Fonts ; le contenu et les icones
+restent disponibles localement.
+Le portrait de l'accueil reagit au mouvement de la souris sur ordinateur.
+La mise en page s'adapte aux mobiles et les sections restent accessibles au
+defilement.

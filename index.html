@@ -5,153 +5,164 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
   <meta name="description" content="Le CV interactif d’Ezechias N’Guessan : création 3D, design UI/UX et développement full-stack à Abidjan.">
-  <title>Ezechias N’Guessan — CV interactif 3D</title>
+  <title>Ezechias N’Guessan — Développeur créatif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=editorial-3">
+  <link rel="stylesheet" href="css/style.css?v=hero-presentation-1">
 </head>
 <body>
-  <canvas id="scene" aria-label="Scène 3D interactive. Déplacez la souris pour l’orienter et faites défiler pour avancer dans le CV."></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-
-  <header class="topbar">
-    <a class="wordmark" href="#accueil" aria-label="Retour à l’accueil">
-      <img src="modeles/Logo.png" alt="KEN">
+  <header class="topbar" aria-label="En-tête">
+    <a class="brand" href="#accueil" aria-label="Accueil">
+      <span class="brand-mark">EN</span>
+      <span class="brand-name">Ezechias<br>N’Guessan</span>
     </a>
-    <nav aria-label="Navigation principale">
+    <nav class="nav" aria-label="Navigation principale">
       <a class="nav-link is-active" href="#accueil">Accueil</a>
-      <a class="nav-link" href="#profil">Profil</a>
-      <a class="nav-link" href="#parcours">Parcours</a>
-      <a class="nav-link" href="#competences">Expertises</a>
+      <a class="nav-link" href="#profil">À propos</a>
+      <a class="nav-link" href="#competences">Compétences</a>
       <a class="nav-link" href="#projets">Projets</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
-    <a class="availability" href="#contact"><span></span>Disponible</a>
+    <a class="availability" href="#contact"><span class="status-dot"></span>Disponible</a>
   </header>
 
   <main>
-    <section class="page hero" id="accueil" data-station="0">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> STUDIO NUMÉRIQUE · ABIDJAN, CI</p>
-        <h1>Créer.<br>Concevoir.<br><span>Donner vie.</span></h1>
-        <p class="hero-intro">Je suis <strong>Ezechias N’Guessan</strong>, créateur 3D, designer UI/UX et développeur full-stack. J’imagine des expériences numériques qui prennent forme à l’écran et au-delà.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projets">Explorer mon travail <span aria-hidden="true">↘</span></a>
-          <button class="button button-quiet cv-button" type="button">Télécharger mon CV <span aria-hidden="true">↓</span></button>
+    <section class="hero page-section" id="accueil">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-layout">
+        <div class="hero-intro-block">
+          <p class="kicker">Salut, moi c’est</p>
+          <h1>Ezechias<br><span>N’Guessan</span></h1>
         </div>
-        <div class="hero-meta"><span>3D</span><i></i><span>DESIGN</span><i></i><span>DEV</span></div>
-      </div>
-      <div class="scene-note" aria-hidden="true"><span class="note-dot"></span> Un univers à explorer <span class="note-rule"></span> 01 / 06</div>
-      <a class="scroll-cue" href="#profil"><span></span> FAIRE DÉFILER</a>
-    </section>
-
-    <section class="page split-page" id="profil" data-station="1">
-      <div class="section-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> 01 — PROFIL</p>
-        <h2>Un pied dans<br>l’imaginaire,<br><span>l’autre dans le code.</span></h2>
-        <p class="body-copy">Basé à Abidjan, je transforme des idées en expériences numériques soignées. De la première esquisse au produit fini, j’aime relier la création visuelle à une réalisation technique solide.</p>
-        <p class="body-copy">Diplômé en Technologie du Web et Imageries Numériques, je travaille aussi bien en équipe qu’en autonomie, avec le souci du détail et l’envie d’apprendre à chaque projet.</p>
-        <div class="inline-facts"><span>ABIDJAN, CÔTE D’IVOIRE</span><span>FRANÇAIS · ANGLAIS</span></div>
-      </div>
-      <div class="section-index">02 <span>/ 06</span></div>
-    </section>
-
-    <section class="page split-page" id="parcours" data-station="2">
-      <div class="section-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> 02 — PARCOURS</p>
-        <h2>Curieux par nature.<br><span>En mouvement.</span></h2>
-        <div class="timeline">
-          <article class="timeline-item">
-            <time>2022 — AUJOURD’HUI</time>
-            <h3>Licence — Technologie du Web et Imageries Numériques</h3>
-            <p>ESATIC · Abidjan</p>
-          </article>
-          <article class="timeline-item">
-            <time>FÉV. — MARS 2025</time>
-            <h3>Game Jam « Déjouer la Faim »</h3>
-            <p>Jeu développé avec Unity et C# en équipe. 3ᵉ place parmi les équipes participantes.</p>
-          </article>
-          <article class="timeline-item">
-            <time>MARS — JUIN 2025</time>
-            <h3>Technology Innovation Revolutionner</h3>
-            <p>Collecte de données agricoles pour le CNRA et plateforme de présence par QR code et GPS.</p>
-          </article>
-          <article class="timeline-item">
-            <time>EXPÉRIENCE</time>
-            <h3>Ministère de l’Économie et des Finances</h3>
-            <p>Expérience professionnelle au sein du ministère.</p>
-          </article>
+        <figure class="hero-3d">
+          <div class="portrait-card">
+            <img src="modeles/moi.png" alt="Portrait d’Ezechias N’Guessan" width="433" height="577" fetchpriority="high">
+          </div>
+        </figure>
+        <div class="hero-role-block">
+          <p class="kicker">Créateur numérique · Abidjan</p>
+          <h2>Développeur<br><span>créatif</span><br>& designer UI/UX</h2>
+          <p>Je suis Ezechias N’Guessan, créateur 3D et développeur full-stack. Je transforme les idées en expériences numériques soignées, claires et utiles.</p>
         </div>
       </div>
-      <div class="section-index">03 <span>/ 06</span></div>
+      <div class="hero-social" aria-label="Réseaux et contact">
+        <a href="https://github.com/ezechiasNguessan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 15 3a13.2 13.2 0 0 0-7 0C5.5 1.2 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22"></path></svg>
+        </a>
+        <a href="mailto:ezechiasnguessans5@gmail.com" aria-label="Envoyer un courriel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        </a>
+      </div>
+      <button class="hero-resume cv-button" type="button">Télécharger mon CV <span aria-hidden="true">↗</span></button>
     </section>
 
-    <section class="page split-page" id="competences" data-station="3">
-      <div class="section-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> 03 — EXPERTISES</p>
-        <h2>Des idées visuelles.<br><span>Des expériences réelles.</span></h2>
-        <p class="body-copy">Un profil transversal pour passer de l’intention à l’interaction, et de l’interface au produit.</p>
-        <div class="expertise-list">
-          <article><span class="expertise-number">01</span><div><h3>Création 3D & jeu</h3><p>Blender, Maya, Unity, C#, Three.js</p></div><span class="expertise-arrow">↗</span></article>
-          <article><span class="expertise-number">02</span><div><h3>UI/UX & motion design</h3><p>Figma, Adobe XD, After Effects, Premiere Pro</p></div><span class="expertise-arrow">↗</span></article>
-          <article><span class="expertise-number">03</span><div><h3>Développement web</h3><p>React, Next.js, Angular, TypeScript, Tailwind</p></div><span class="expertise-arrow">↗</span></article>
-          <article><span class="expertise-number">04</span><div><h3>Backend & données</h3><p>NestJS, Django, Spring Boot, PostgreSQL</p></div><span class="expertise-arrow">↗</span></article>
+    <section class="profile page-section" id="profil">
+      <div class="section-label"><span>01</span> À propos</div>
+      <div class="profile-layout">
+        <div class="profile-copy">
+          <p class="kicker">Bonjour, je suis</p>
+          <h2>Ezechias<br><span>N’Guessan</span></h2>
+          <p>Créateur 3D, designer UI/UX et développeur full-stack. Basé à Abidjan, je relie l’imagination à une réalisation technique fiable.</p>
+          <p>Diplômé en Technologie du Web et Imageries Numériques, je conçois des interfaces, des applications et des expériences pensées pour être utilisées.</p>
         </div>
+        <aside class="profile-card" aria-label="Informations">
+          <span>Localisation</span><strong>Abidjan, Côte d’Ivoire</strong>
+          <span>Formation</span><strong>Web & Imageries numériques</strong>
+          <span>Langues</span><strong>Français · Anglais</strong>
+          <span>Disponibilité</span><strong class="accent">Nouveaux projets</strong>
+        </aside>
       </div>
-      <div class="section-index">04 <span>/ 06</span></div>
     </section>
 
-    <section class="page split-page" id="projets" data-station="4">
-      <div class="section-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> 04 — SÉLECTION DE PROJETS</p>
-        <h2>Des projets pensés<br><span>pour le réel.</span></h2>
-        <div class="project-list">
-          <article class="project-item">
-            <span class="project-type">DATA · AGRICULTURE</span>
-            <h3>Collecte de données agricoles</h3>
-            <p>Outil de gestion des utilisateurs, tablettes et calendriers agricoles pour le CNRA.</p>
-            <div class="tag-list"><span>NestJS</span><span>TypeScript</span><span>PostgreSQL</span></div>
-          </article>
-          <article class="project-item">
-            <span class="project-type">WEB · GÉOLOCALISATION</span>
-            <h3>Présences par QR code & GPS</h3>
-            <p>Plateforme de suivi des présences et permissions, avec validation GPS au pointage.</p>
-            <div class="tag-list"><span>Django</span><span>React</span><span>PostgreSQL</span></div>
-          </article>
-          <article class="project-item">
-            <span class="project-type">JEU VIDÉO · GAME JAM</span>
-            <h3>Déjouer la Faim</h3>
-            <p>Une expérience de jeu imaginée et développée en équipe avec Unity et C#.</p>
-            <div class="tag-list"><span>Unity</span><span>C#</span></div>
-          </article>
-        </div>
+    <section class="expertise page-section" id="competences">
+      <div class="section-label"><span>02</span> Compétences</div>
+      <h2>Mes <span>compétences</span></h2>
+      <p class="skills-intro">Des outils et des technologies que j’ai appris à maîtriser au fil des projets.</p>
+      <div class="skills-stack">
+        <article class="skill-card">
+          <div class="skill-category">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="6" width="30" height="28" rx="2"></rect><path d="M5 13h30M12 19v9m8-9v9m8-9v9"></path></svg>
+            <h3>Frontend</h3>
+          </div>
+          <ul class="skill-items" aria-label="Technologies frontend">
+            <li><img src="assets/skills/react.svg" alt="" aria-hidden="true">React</li>
+            <li><img class="skill-icon-mono" src="assets/skills/nextjs.svg" alt="" aria-hidden="true">Next.js</li>
+            <li><img src="assets/skills/angular.svg" alt="" aria-hidden="true">Angular</li>
+            <li><img src="assets/skills/typescript.svg" alt="" aria-hidden="true">TypeScript</li>
+            <li><img src="assets/skills/tailwindcss.svg" alt="" aria-hidden="true">Tailwind</li>
+            <li><img class="skill-icon-mono" src="assets/skills/threejs.svg" alt="" aria-hidden="true">Three.js</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <div class="skill-category">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="8" rx="2"></rect><rect x="5" y="18" width="30" height="8" rx="2"></rect><path d="M10 11h.01M10 22h.01M15 30h20"></path></svg>
+            <h3>Backend</h3>
+          </div>
+          <ul class="skill-items" aria-label="Technologies backend">
+            <li><img src="assets/skills/nestjs.svg" alt="" aria-hidden="true">NestJS</li>
+            <li><img src="assets/skills/django.svg" alt="" aria-hidden="true">Django</li>
+            <li><img src="assets/skills/spring.svg" alt="" aria-hidden="true">Spring Boot</li>
+            <li><img src="assets/skills/postgresql.svg" alt="" aria-hidden="true">PostgreSQL</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <div class="skill-category">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m8 29 18-18 6 6-18 18H8v-6ZM23 14l6 6M7 11l4-4m-1 10-4 4m15 12 4-4"></path></svg>
+            <h3>Design & 3D</h3>
+          </div>
+          <ul class="skill-items" aria-label="Logiciels de design et 3D">
+            <li><img src="assets/skills/figma.svg" alt="" aria-hidden="true">Figma</li>
+            <li><img src="assets/skills/xd.svg" alt="" aria-hidden="true">Adobe XD</li>
+            <li><img src="assets/skills/blender.svg" alt="" aria-hidden="true">Blender</li>
+            <li><img src="assets/skills/maya.svg" alt="" aria-hidden="true">Maya</li>
+            <li><img src="assets/skills/unity.svg" alt="" aria-hidden="true">Unity</li>
+            <li><img src="assets/skills/csharp.svg" alt="" aria-hidden="true">C#</li>
+            <li><img src="assets/skills/aftereffects.svg" alt="" aria-hidden="true">After Effects</li>
+            <li><img src="assets/skills/premierepro.svg" alt="" aria-hidden="true">Premiere Pro</li>
+          </ul>
+        </article>
       </div>
-      <div class="section-index">05 <span>/ 06</span></div>
     </section>
 
-    <section class="page contact-page" id="contact" data-station="5">
-      <div class="section-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> 05 — CONTACT</p>
-        <h2>Et si on faisait<br><span>quelque chose de beau ?</span></h2>
-        <p class="body-copy">Un projet créatif, une opportunité ou simplement envie d’échanger ? Ma boîte mail est ouverte.</p>
-        <a class="contact-email" href="mailto:ezechiasnguessans5@gmail.com">ezechiasnguessans5@gmail.com <span aria-hidden="true">↗</span></a>
-        <div class="contact-links">
-          <a href="https://github.com/ezechiasNguessan" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
-          <button class="text-button cv-button" type="button">TÉLÉCHARGER LE CV <span aria-hidden="true">↓</span></button>
-        </div>
-        <p class="footer-note">© 2026 Ezechias N’Guessan · Fait avec intention à Abidjan.</p>
+    <section class="projects page-section" id="projets">
+      <div class="section-label"><span>03</span> Projets sélectionnés</div>
+      <h2>Des produits<br><span>pensés pour le réel.</span></h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-number">01</div>
+          <div class="project-copy"><span>Data · Agriculture</span><h3>Collecte de données agricoles</h3><p>Gestion des utilisateurs, tablettes et calendriers agricoles pour le CNRA.</p><div class="tags"><i>NestJS</i><i>TypeScript</i><i>PostgreSQL</i></div></div>
+          <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
+        </article>
+        <article class="project-card">
+          <div class="project-number">02</div>
+          <div class="project-copy"><span>Web · Géolocalisation</span><h3>Présences QR & GPS</h3><p>Suivi des présences et permissions avec validation géographique au pointage.</p><div class="tags"><i>Django</i><i>React</i><i>PostgreSQL</i></div></div>
+          <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
+        </article>
+        <article class="project-card">
+          <div class="project-number">03</div>
+          <div class="project-copy"><span>Jeu · Game Jam</span><h3>Déjouer la Faim</h3><p>Une expérience ludique développée en équipe avec Unity et C#, classée 3ᵉ.</p><div class="tags"><i>Unity</i><i>C#</i></div></div>
+          <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
+        </article>
       </div>
-      <div class="section-index">06 <span>/ 06</span></div>
+    </section>
+
+    <section class="contact page-section" id="contact">
+      <div class="section-label"><span>04</span> Contact</div>
+      <p class="kicker">Démarrons quelque chose</p>
+      <h2>Travaillons<br><span>ensemble.</span></h2>
+      <a class="contact-email" href="mailto:ezechiasnguessans5@gmail.com">ezechiasnguessans5@gmail.com <span>↗</span></a>
+      <div class="contact-footer">
+        <a href="https://github.com/ezechiasNguessan" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button class="text-button cv-button" type="button">Télécharger le CV ↓</button>
+        <small>© 2026 Ezechias N’Guessan</small>
+      </div>
     </section>
   </main>
 
-  <div class="scene-hint" id="sceneHint" role="status" aria-live="polite">Déplacez la souris pour explorer</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/cv-data.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/main.js?v=editorial-3"></script>
+  <script src="js/main.js?v=dark-rework-1"></script>
 </body>
 </html>
